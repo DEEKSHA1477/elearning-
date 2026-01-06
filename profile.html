@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | SkillHub</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="auth-guard.js"></script>
+
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <h1><a href="/">SkillHub Home</a></h1>
+
+        <nav aria-label="Main navigation" id="main-nav-container">
+            </nav>
+
+    </header>
+
+    <main id="main-content" class="page-container">
+        <h2>My Profile</h2>
+
+        <section id="profile-display" class="profile-card">
+            <img src="avatar.png" alt="User avatar" class="profile-avatar" id="profile-avatar-img">
+            <div class="profile-details">
+                <h3 id="display-name">Guest User</h3>
+                <p id="display-email">guest@example.com</p>
+                <p class="member-since" id="display-member-since">Loading...</p>
+
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="stats-enrolled">0</span>
+                        <span class="stat-label">Courses Enrolled</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="stats-completed">0</span>
+                        <span class="stat-label">Courses Completed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="stats-points">0</span>
+                        <span class="stat-label">Total Points</span>
+                    </div>
+                    </div>
+
+                <h4>About Me</h4>
+                <p class="profile-bio" id="display-bio">No biography set.</p>
+
+                <div class="profile-actions">
+                    <button type="button" id="edit-profile-btn" class="btn">Edit Profile</button>
+                    <button type="button" id="reset-profile-btn" class="btn-danger">Reset Profile</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="profile-edit-form" class="profile-form-container hidden">
+            <h3>Edit Your Profile</h3>
+            <form id="profile-form">
+                <div class="form-group">
+                    <label for="input-name">Name</label>
+                    <input type="text" id="input-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="input-email">Email</label>
+                    <input type="email" id="input-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="input-avatar">Avatar URL</label>
+                    <input type="url" id="input-avatar" placeholder="https://example.com/my-image.png">
+                </div>
+                <div class="form-group">
+                    <label for="input-bio">About Me</label>
+                    <textarea id="input-bio" rows="4" placeholder="Tell us a little about yourself..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn">Save Changes</button>
+                    <button type="button" id="cancel-edit-btn" class="btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 SkillHub. All rights reserved.</p>
+    </footer>
+
+    <script src="data.js"></script> 
+    <script src="script.js"></script>
+    <script src="header.js"></script>
+
+</body>
+</html>

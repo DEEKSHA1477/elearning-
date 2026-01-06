@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson | SkillHub</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="auth-guard.js"></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header class="site-header">
+        <h1><a href="/">SkillHub Home</a></h1>
+        <nav aria-label="Main navigation" id="main-nav-container"></nav>
+    </header>
+
+    <div class="page-container lesson-page-layout">
+        
+        <main id="main-content" class="lesson-content-area">
+            
+            <h2 id="lesson-title">Loading...</h2>
+            
+            <div class="video-container" id="lesson-player-container"></div>
+
+            <button type="button" id="complete-lesson-btn" class="btn">Mark as Complete</button>
+            
+            <h3>Lesson Transcript</h3>
+            <div id="lesson-transcript" class="lesson-extra-box">
+                <p>Loading transcript...</p>
+            </div>
+
+            <h3>Points to Remember</h3>
+            <div id="lesson-points" class="lesson-extra-box">
+                </div>
+
+            <h3>Quick Quiz</h3>
+            <div id="lesson-quiz" class="lesson-extra-box">
+                </div>
+
+        </main>
+
+        <aside class="lesson-sidebar" id="lesson-sidebar">
+            <h3 id="course-title-sidebar">Loading...</h3>
+            <div class="accordion" id="lesson-sidebar-accordion"></div>
+        </aside>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 SkillHub. All rights reserved.</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="header.js"></script>
+</body>
+</html>

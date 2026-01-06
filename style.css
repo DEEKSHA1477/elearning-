@@ -1,0 +1,1074 @@
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap');
+
+:root {
+    --primary-color: #4a90e2;      
+    --primary-light: #8ecae6;     
+    --success-color: #2ecc71;      
+    --danger-color: #e74c3c;       
+    --text-color: #2d3748;        
+    --text-light: #718096;      
+    --bg-color: #f8f9fa;        
+    --surface-color: #ffffff;   
+    --border-color: #e2e8f0;      
+    --focus-ring-color: #4a90e2;  
+}
+
+body {
+    font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    background-color: var(--bg-color); /* Solid fallback */
+    background: linear-gradient(180deg, #fdfdfd 0%, #f8f9fa 100%);
+    color: var(--text-color);
+    min-height: 100vh; /* Ensure gradient covers full page */
+}
+
+.page-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* --- ACCESSIBILITY: Visible Focus Ring --- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--focus-ring-color);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* --- ACCESSIBILITY: Skip Link --- */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    padding: 10px 15px;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    left: 10px;
+}
+
+/* --- [MODIFIED] Modernized Header --- */
+.site-header {
+    background-color: var(--surface-color); /* White header */
+    padding: 20px;
+    /* [NEW] Replaced border with a soft shadow */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800; /* Bolder font for logo */
+}
+
+.site-header h1 a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.site-header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+}
+
+.site-header nav a {
+    text-decoration: none;
+    font-weight: 700; /* Bolder nav links */
+    color: var(--primary-color);
+    padding: 5px;
+    position: relative;
+    transition: color 0.2s ease;
+}
+.site-header nav a:hover {
+    color: var(--text-color);
+}
+
+/* [NEW] Underline hover effect */
+.site-header nav a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--primary-color);
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+}
+.site-header nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+.site-header nav a[aria-current="page"] {
+    color: var(--text-color);
+}
+.site-header nav a[aria-current="page"]::after {
+    transform: scaleX(1); /* Keep underline on active page */
+}
+
+/* --- Course List --- */
+.course-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* --- [MODIFIED] Enhanced Course Card --- */
+.course-card {
+    background-color: var(--surface-color);
+    border-radius: 12px;
+    /* [NEW] Removed border, using shadow-only design */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.course-card:hover {
+    /* [NEW] Softer lift, stronger shadow */
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.course-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    /* [MODIFIED] Removed border-radius, as overflow:hidden on parent handles it */
+}
+
+.course-card h3 {
+    margin: 0;
+    padding: 20px 20px 10px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #222;
+}
+
+.course-card h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.course-card h3 a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.course-card p {
+    padding: 0 20px 20px;
+    color: var(--text-light); /* Softer text color */
+    flex-grow: 1;
+    font-size: 0.95rem;
+}
+
+/* This is a new base class we'll apply to buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 8px; /* Softer corners */
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    
+    /* [NEW] Gradient and shadow */
+    background: linear-gradient(45deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.btn:disabled {
+    background: #e0e0e0;
+    color: #a0a0a0;
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+}
+
+.course-card .enroll-btn {
+    display: block;
+    width: calc(100% - 40px);
+    margin: 0 20px 20px;
+    
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    background: linear-gradient(45deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.course-card .enroll-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+.course-card .enroll-btn:disabled {
+    background: var(--border-color);
+    color: var(--text-light);
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+}
+
+
+/* --- Lesson Page --- */
+.lesson-page-layout {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 30px;
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; 
+    height: 0;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border-radius: 12px; 
+    background: #000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.accordion {
+    border-radius: 8px; 
+    overflow: hidden;
+    border: 1px solid var(--border-color); 
+}
+.accordion h4 {
+    margin: 0;
+}
+
+.accordion-trigger {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    cursor: pointer;
+    padding: 15px;
+    width: 100%;
+    border: none;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 700;
+    border-top: 1px solid var(--border-color);
+    transition: background-color 0.2s ease;
+}
+.accordion-trigger:first-of-type {
+    border-top: none;
+}
+.accordion-trigger:hover {
+    background-color: #f9fafb;
+}
+.accordion-trigger[aria-expanded="true"] {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.accordion-panel {
+    padding: 10px 15px;
+    background-color: #fdfdfd;
+}
+
+.accordion-panel[hidden] {
+    display: none;
+}
+
+.accordion-panel ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.accordion-panel li a {
+    display: block;
+    padding: 8px;
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 600;
+    border-radius: 5px;
+}
+.accordion-panel li a[aria-current="page"] {
+    background-color: #e8f3fe;
+    font-weight: 700;
+    color: #2b6cb0;
+}
+.accordion-panel li a:hover {
+    background-color: #f4f8fe;
+}
+
+
+/* --- Footer --- */
+.site-footer {
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+    background-color: #2d3748; 
+    color: #e2e8f0;
+}
+
+@media (max-width: 768px) {
+    .lesson-page-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .site-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+.profile-card {
+    background-color: var(--surface-color);
+    padding: 30px;
+    border-radius: 12px; 
+    max-width: 700px;
+    margin: 20px auto;
+    border: none; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.profile-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--surface-color);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.profile-details {
+    flex: 1;
+}
+
+.profile-details h3 {
+    margin: 0 0 10px 0;
+    font-size: 2.2rem;
+    font-weight: 800;
+}
+
+.profile-details p {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin: 0 0 25px 0;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-danger {
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--danger-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.btn-danger:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.profile-form-container {
+    background-color: var(--surface-color);
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 700px;
+    margin: 20px auto;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+}
+
+@media (max-width: 600px) {
+    .profile-card {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+.profile-stats {
+    display: flex;
+    gap: 20px;
+    background-color: #f9fafb;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 25px 0;
+    border: 1px solid var(--border-color);
+}
+
+.stat-item {
+    flex-grow: 1;
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-color);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+/* --- Profile Bio Styles --- */
+.profile-details h4 {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 5px;
+    margin-top: 20px;
+}
+
+.profile-bio {
+    font-size: 1rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+.member-since {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-top: -5px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+.form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-sizing: border-box; /* Important */
+    font-family: 'Nunito Sans', sans-serif;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+}
+
+
+.filter-controls {
+    margin-bottom: 25px;
+    display: flex;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    font-size: 1rem;
+    cursor: pointer;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px; 
+    color: var(--text-light);
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+    background-color: #fdfdfd;
+    color: var(--text-color);
+    border-color: #cdd5df;
+}
+
+.filter-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* [MODIFIED] Unenroll Button */
+.unenroll-btn {
+    background-color: var(--danger-color);
+    color: white;
+    padding: 10px 12px; 
+    border: none;
+    border-radius: 8px; 
+    font-size: 0.9rem;
+    font-weight: 700; 
+    cursor: pointer;
+    margin-top: 15px;
+    width: 100%;
+    transition: all 0.2s ease;
+}
+
+.unenroll-btn:hover {
+    background-color: #c0392b;
+    transform: translateY(-1px);
+}
+
+/* --- Lesson Page Layout --- */
+.lesson-content-area {
+    background-color: var(--surface-color); 
+    padding: 30px; 
+    border-radius: 12px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+}
+
+
+ebar {
+}
+
+/* --- Transcript & Code Block Styling --- */
+#lesson-transcript {
+    background: #fdfdfd;
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 8px;
+    color: var(--text-light);
+}
+#lesson-transcript p, 
+#lesson-transcript li {
+    color: var(--text-color); /* Darker text for readability */
+}
+
+#lesson-transcript pre {
+    background: #2d2d2d;
+    color: #f1f1f1;
+    padding: 15px;
+    border-radius: 5px;
+    overflow-x: auto;
+}
+#lesson-transcript code {
+    font-family: "Courier New", Courier, monospace;
+}
+/* [NEW] Inline code */
+#lesson-transcript :not(pre) > code {
+    background: #e8f3fe;
+    color: #2b6cb0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+
+@media (max-width: 900px) {
+    .lesson-page-layout {
+        grid-template-columns: 1fr;
+    }
+    .lesson-sidebar {
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+        padding-left: 0;
+        padding-top: 20px;
+    }
+}
+/* --- Auth Page Styles --- */
+.auth-page {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 450px;
+    margin: 20px;
+}
+
+.auth-form {
+    background: var(--surface-color);
+    padding: 30px 40px;
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.auth-form h2 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+
+.auth-form .btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.95rem;
+    color: var(--text-light);
+}
+.auth-switch a {
+    color: var(--primary-color);
+    font-weight: 700;
+    text-decoration: none;
+}
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+
+.error-message {
+    color: var(--danger-color);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    text-align: center;
+    min-height: 1.2em;
+}
+/* --- Style for read-only email on profile page --- */
+input[readonly] {
+    background-color: #f1f3f5;
+    cursor: not-allowed;
+    color: var(--text-light);
+}
+
+/* --- Style for user email in nav --- */
+.nav-user {
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    background-color: #f1f3f5;
+    border-radius: 8px;
+    margin-right: 10px;
+}
+/* --- Lesson Extra Content (Points & Quiz) --- */
+.lesson-extra-box {
+    background-color: #f9fafb;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.lesson-extra-box h3 {
+    margin-top: 0;
+}
+.lesson-extra-box ul {
+    padding-left: 20px;
+    margin: 0;
+    color: var(--text-color);
+}
+
+.lesson-extra-box li {
+    margin-bottom: 10px;
+}
+
+/* --- [MODIFIED] Quiz Styling --- */
+.quiz-question {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 0 0 15px 0;
+    color: var(--text-color);
+}
+
+.quiz-options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.quiz-option {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 600;
+}
+
+.quiz-option:hover {
+    border-color: var(--primary-color);
+    background-color: #f4f8fe;
+}
+
+/* [MODIFIED] Quiz answer styles */
+.quiz-option.correct {
+    background-color: #eafaf1;
+    border-color: var(--success-color);
+    color: #006421;
+    font-weight: 700;
+}
+
+.quiz-option.incorrect {
+    background-color: #fef2f2;
+    border-color: #f8b4b4;
+    color: #9a2b2b;
+}
+
+.quiz-feedback {
+    margin-top: 15px;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* --- [MODIFIED] Dashboard Styles --- */
+#dashboard-welcome {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    color: var(--text-color);
+    font-weight: 800;
+}
+
+.dashboard-section {
+    margin-bottom: 40px;
+}
+
+.dashboard-section h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    /* [MODIFIED] Cleaner heading style */
+    border-bottom: none; 
+    padding-bottom: 0;
+    margin-bottom: 20px;
+}
+
+/* --- [MODIFIED] Progress Bar --- */
+.course-card .progress-bar-label {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    padding: 0 20px 5px;
+    margin-top: 10px;
+}
+
+.course-card .progress-bar {
+    height: 10px;
+    background-color: var(--border-color);
+    border-radius: 5px;
+    margin: 0 20px 20px;
+    overflow: hidden;
+}
+
+.course-card .progress {
+    height: 100%;
+    border-radius: 5px;
+    /* [NEW] Gradient for progress */
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    transition: width 0.5s ease;
+}
+/* [NEW] Style for 100% complete */
+.course-card .progress[style="width: 100%;"] {
+    background: linear-gradient(90deg, var(--success-color) 0%, #86e7b3 100%);
+}
+
+/* --- NEW: Daily Challenge Card --- */
+.daily-challenge-card {
+    /* [NEW] Using a gradient for the card */
+    background: linear-gradient(135deg, var(--primary-color) 0%, #3a75b3 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.daily-challenge-card h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 10px;
+}
+.challenge-stats {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+}
+.challenge-stats .stat-item {
+    text-align: left; /* Different from profile stats */
+}
+.challenge-stats .stat-value {
+    font-size: 2rem;
+    color: white; /* Override profile stat color */
+}
+.challenge-stats .stat-label {
+    color: rgba(255,255,255,0.8);
+}
+.challenge-question {
+    font-size: 1.1rem;
+    margin: 15px 0;
+}
+
+/* --- NEW: Secondary Button (for challenge) --- */
+.btn-secondary {
+    display: inline-block;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    background: var(--surface-color);
+    color: var(--text-color);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+.btn-secondary:hover {
+    background-color: #f8f9fa;
+    border-color: #cdd5df;
+}
+.btn-secondary:disabled {
+    background: #e0e0e0;
+    color: #a0a0a0;
+    cursor: not-allowed;
+    border-color: #e0e0e0;
+}
+
+/* --- NEW: Nav Points --- */
+.nav-user-points {
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+    background-color: #e8f3fe; /* Light blue */
+    border-radius: 8px;
+    margin-right: 10px;
+    font-weight: 700;
+    align-self: center; /* [NEW] Align with other nav items */
+}
+/* ... (all your existing styles) ... */
+
+/* --- NEW: Daily Challenge Card --- */
+.daily-challenge-card {
+    /* [NEW] Using a gradient for the card */
+    background: linear-gradient(135deg, var(--primary-color) 0%, #3a75b3 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.daily-challenge-card h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 10px;
+}
+.challenge-stats {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+}
+.challenge-stats .stat-item {
+    text-align: left; /* Different from profile stats */
+}
+.challenge-stats .stat-value {
+    font-size: 2rem;
+    color: white; /* Override profile stat color */
+}
+.challenge-stats .stat-label {
+    color: rgba(255,255,255,0.8);
+}
+.challenge-question {
+    font-size: 1.1rem;
+    margin: 15px 0;
+    font-weight: 700;
+}
+.challenge-question b {
+    color: rgba(255,255,255,0.8);
+    font-weight: 600;
+}
+
+
+/* --- NEW: Secondary Button (for challenge) --- */
+.btn-secondary {
+    display: inline-block;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    background: var(--surface-color);
+    color: var(--text-color);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+.btn-secondary:hover {
+    background-color: #f8f9fa;
+    border-color: #cdd5df;
+}
+.btn-secondary:disabled {
+    background: #e0e0e0;
+    color: #a0a0a0;
+    cursor: not-allowed;
+    border-color: #e0e0e0;
+}
+
+/* --- NEW: Nav Points --- */
+.nav-user-points {
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+    background-color: #e8f3fe; /* Light blue */
+    border-radius: 8px;
+    margin-right: 10px;
+    font-weight: 700;
+    align-self: center; /* [NEW] Align with other nav items */
+}
+
+/* --- NEW: Challenge Options Styling --- */
+.challenge-options-list {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+}
+.challenge-option {
+    margin-bottom: 8px;
+}
+.challenge-option label {
+    display: block;
+    background: rgba(255,255,255,0.1);
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.challenge-option label:hover {
+    background: rgba(255,255,255,0.2);
+}
+.challenge-option input[type="radio"] {
+    margin-right: 10px;
+    accent-color: white;
+}
+
+/* --- NEW: Challenge Feedback Styling --- */
+.challenge-feedback {
+    margin-top: 15px;
+    font-weight: 700;
+    padding: 10px;
+    border-radius: 8px;
+}
+.challenge-feedback.correct {
+    background-color: rgba(46, 204, 113, 0.8); /* success-color */
+    color: white;
+}
+.challenge-feedback.incorrect {
+    background-color: rgba(231, 76, 60, 0.8); /* danger-color */
+    color: white;
+}
+.challenge-completed-message {
+    padding: 15px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    font-weight: 600;
+}
+/* ... (all your existing styles) ... */
+
+/* --- NEW: Certificate Button --- */
+.btn-certificate {
+    background: var(--success-color);
+    color: white;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 15px 20px 20px; /* Aligns with other card content */
+    width: calc(100% - 40px); /* Aligns with other card content */
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+.btn-certificate:hover {
+    background-color: #27ae60;
+    transform: translateY(-1px);
+}
+
+/* --- NEW: Certificate Template Styles --- */
+/* These styles are injected into the new window */
+.cert-container {
+    font-family: 'Nunito Sans', sans-serif;
+    padding: 50px;
+    border: 10px solid #4a90e2; /* primary-color */
+    width: 700px;
+    margin: 50px auto;
+    text-align: center;
+    background: #fff;
+    color: #2d3748; /* text-color */
+}
+.cert-container h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin: 0;
+}
+.cert-container p {
+    font-size: 1.2rem;
+    color: #718096; /* text-light */
+}
+.cert-name {
+    font-size: 2.5rem;
+    color: #4a90e2; /* primary-color */
+    font-weight: 700;
+    margin: 30px 0;
+    border-bottom: 2px solid #e2e8f0; /* border-color */
+    padding-bottom: 20px;
+}
+.cert-course {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.cert-date {
+    margin-top: 40px;
+    color: #718096; /* text-light */
+}
